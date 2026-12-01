@@ -1,0 +1,9 @@
+{
+  // pingback.dev: the built site (dist/), static files only.
+  "name": "pingback-site",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "pingback.dev", "custom_domain": true }]
+}

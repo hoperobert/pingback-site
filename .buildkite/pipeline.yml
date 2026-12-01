@@ -1,0 +1,20 @@
+# pingback.dev on Buildkite, on hope1. Pull requests and main are built; main is then deployed to
+# Cloudflare as a static Worker.
+agents:
+  queue: hope1
+
+steps:
+  - label: ":vite: Build"
+    key: build
+    command: npm ci --no-audit --no-fund && npm run build
+
+  - label: ":cloudflare: Deploy pingback.dev"
+    key: deploy
+    depends_on: build
+    branches: main
+    concurrency: 1
+    concurrency_group: pingback-site/deploy
+    secrets:
+      - CLOUDFLARE_API_TOKEN
+      - CLOUDFLARE_ACCOUNT_ID
+    command: npm ci --no-audit --no-fund && npm run build && npx wrangler deploy

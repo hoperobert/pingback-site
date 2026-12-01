@@ -1,0 +1,90 @@
+/* Hallmark · shape: Bento Grid · genre: modern-minimal · theme: Wayfind (deal 2/3, seed pingback-open-source-tiny-self-hosted-4425·e24b393c·2026-12-01·r0) · job: try · draw: dcb276
+ * hero: Counter (swapped from Corridor: the job wants the download beside the screen) · nav: masthead · footer: mast · imagery: the product · signature: the real status page, framed like a sign, beside the download · wayfind: platform
+ * axes: light/mono/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S3 R4 V4 · weakest: S, the status page screenshot carries the first screen and the board turns the catch list into the page's own sign */
+/* waive 64: mono is Wayfind's material, the whole page is set in Chivo Mono */
+@import "./tokens.css";
+@import "./base.css";
+
+body { font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-weight: 800; line-height: 0.98; }
+h1 { font-size: min(var(--text-display), 4.75rem); }
+
+/* Masthead */
+.mast { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 72px; border-bottom: var(--rule-bar) solid var(--color-ink); }
+.wordmark { display: inline-flex; align-items: center; gap: var(--space-sm); font-weight: 800; font-size: var(--text-xl); letter-spacing: var(--tracking-display); text-decoration: none; }
+.wordmark img { width: 24px; height: auto; }
+.mast nav { display: flex; gap: var(--space-lg); font-weight: 500; font-size: var(--text-sm); }
+.mast nav a, .foot-links a, .tile a { text-decoration: underline; transition: color var(--dur-micro) steps(1); }
+.mast nav a:hover, .foot-links a:hover, .tile a:hover { color: var(--color-accent); }
+.wordmark:focus-visible, .mast nav a:focus-visible, .foot-links a:focus-visible, .tile a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 50px; padding: 0 var(--space-lg); border: var(--rule-bar) solid var(--color-ink); background: transparent; color: var(--color-ink); font: 800 var(--text-sm)/1 var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-micro) steps(1), color var(--dur-micro) steps(1); }
+.btn:hover { background: var(--color-ink); color: var(--color-paper); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.btn--primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+
+/* Hero: the download beside the screen */
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; min-height: calc(100dvh - 72px); padding-block: var(--space-2xl); }
+.hero-text { display: grid; gap: var(--space-lg); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.facts { display: flex; flex-wrap: wrap; gap: var(--space-xs); font-weight: 500; font-size: var(--text-sm); }
+.facts span { padding: var(--space-3xs) var(--space-sm); border: var(--rule-hair) solid var(--color-ink); }
+.screen { margin: 0; border: var(--rule-bar) solid var(--color-ink); background: var(--color-paper-3); }
+.screen img { width: 100%; }
+.screen--hero { box-shadow: var(--shadow-card); }
+
+/* The board: what it catches, on ink */
+.board { background: var(--color-ink); color: var(--color-paper); padding-block: var(--section-gap); }
+.board h2 { margin-bottom: var(--space-2xl); }
+.board table { width: 100%; border-collapse: collapse; }
+.board th { text-align: left; font-weight: 500; font-size: var(--text-sm); color: var(--color-paper-2); padding: 0 0 var(--space-sm); border-bottom: var(--rule-bar) solid var(--color-paper); }
+.board td { padding: var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-ink-rule); vertical-align: baseline; }
+.board td + td, .board th + th { padding-left: var(--space-lg); }
+.board .num { text-align: right; }
+.board .fig { font-weight: 800; font-size: var(--text-xl); color: var(--color-accent-2); white-space: nowrap; }
+.note { margin-top: var(--space-lg); font-size: var(--text-sm); color: var(--color-paper-2); }
+
+/* The bento */
+.grid-sec { padding-block: var(--section-gap); }
+.grid-sec h2 { margin-bottom: var(--space-2xl); }
+.bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+.tile { display: grid; align-content: start; gap: var(--space-sm); padding: var(--space-xl); border: var(--rule-bar) solid var(--color-ink); background: var(--color-paper-3); }
+.tile h3 { font-size: var(--text-lg); line-height: 1.15; }
+.tile p { color: var(--color-ink-2); }
+.tile--wide { grid-column: span 2; }
+.tile--tall { grid-row: span 2; }
+.tile--ink { background: var(--color-ink); color: var(--color-paper); }
+.tile--ink p { color: var(--color-paper-2); }
+.tile .big { font-size: var(--text-display-s); line-height: 1; color: var(--color-accent-2); }
+.tile pre { margin: var(--space-xs) 0; padding: var(--space-md); overflow-x: auto; background: var(--color-ink); color: var(--color-paper); font-size: var(--text-xs); line-height: 1.6; }
+
+/* Run it: the route, then the panel */
+.run { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; padding-block: var(--section-gap); border-top: var(--rule-bar) solid var(--color-ink); }
+.run-text { display: grid; gap: var(--space-xl); justify-items: start; }
+.route { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-sm); }
+.route li { display: flex; align-items: center; gap: var(--space-md); }
+.route code { font: 500 var(--text-md) var(--font-body); padding: var(--space-3xs) var(--space-sm); background: var(--color-paper-2); }
+.step { display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none; background: var(--color-ink); color: var(--color-accent-2); font-weight: 800; }
+
+/* Mast footer */
+.foot { border-top: var(--rule-bar) solid var(--color-ink); padding-block: var(--space-2xl) var(--space-xl); }
+.foot-mark { font-weight: 800; font-size: clamp(3rem, 12vw, 9rem); letter-spacing: var(--tracking-display); line-height: 0.9; }
+.foot-links { display: flex; flex-wrap: wrap; gap: var(--space-lg); margin-top: var(--space-lg); font-weight: 500; font-size: var(--text-sm); }
+
+@media (max-width: 60rem) {
+  .hero, .run { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); min-height: 0; }
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .tile--wide, .tile--tall { grid-column: auto; grid-row: auto; }
+  .board thead { display: none; }
+  .board tr { display: grid; padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-ink-rule); }
+  .board td { border: 0; padding: var(--space-3xs) 0; }
+  .board td + td { padding-left: 0; }
+  .board .num { text-align: left; }
+}
+
+/* 404 */
+.lost { display: grid; gap: var(--space-lg); justify-items: start; align-content: center; min-height: 100dvh; }
